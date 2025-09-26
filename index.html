@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lok Drishti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .user-info.active {
+            display: flex;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-login, .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover, .btn-logout:hover {
+            background: white;
+            color: #ff6b6b;
+        }
+
+        .section {
+            display: none;
+            padding: 40px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .login-form {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .jan-aadhar-input {
+            position: relative;
+        }
+
+        .jan-aadhar-format {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .photo-upload {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ddd;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            overflow: hidden;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            color: #7f8c8d;
+            font-size: 2rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #3498db;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #7f8c8d;
+        }
+
+        .profile-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .profile-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .profile-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+
+        .review-leader {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .review-rating {
+            color: #f39c12;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #95a5a6;
+            margin-top: 8px;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .edit-profile-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .validation-message {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: #dc3545;
+        }
+
+        .validation-message.valid {
+            color: #28a745;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #3498db;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Filter section styles */
+        .filter-section {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .filter-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .filter-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .filter-group {
+            position: relative;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 1rem;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 45px;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .filter-group select:disabled {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: #3498db;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .leader-icon {
+            margin-left: 8px;
+            font-size: 1.1rem;
+        }
+
+        .search-button {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Leader card styles */
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .leader-header {
+            display: flex;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .leader-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-right: 20px;
+        }
+
+        .leader-basic-info {
+            flex: 1;
+        }
+
+        .leader-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .leader-position {
+            font-size: 1rem;
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .leader-party {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .overall-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rating-stars {
+            color: #f39c12;
+            font-size: 1.2rem;
+        }
+
+        .rating-score {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .rating-count {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .leader-details {
+            padding: 25px;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .property-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+        .fir-cases {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .fir-count {
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .case-serious {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .case-serious .fir-count {
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-reference {
+            flex: 1;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-reference:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-review {
+            flex: 1;
+            background: linear-gradient(135deg, #6f42c1, #e83e8c);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-review:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+        }
+
+        .btn-review:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .filter-summary {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .filter-summary h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .filter-summary p {
+            color: #2c3e50;
+            margin: 5px 0;
+        }
+
+        /* Review Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-modal {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .review-modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #6f42c1, #e83e8c);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-content {
+            padding: 30px;
+        }
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+        }
+
+        .star {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            user-select: none;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #f39c12;
+        }
+
+        .rating-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-left: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            flex: 2;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-submit:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .no-selection {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .already-reviewed {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .user-menu {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .filter-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .leaders-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .leader-photo {
+                margin: 0 auto 15px auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .review-modal {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-sections {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Lok Drishti</h1>
+            <p>Rate and Review Your Representatives</p>
+
+            <div class="user-menu">
+                <div class="user-info" id="userInfo" onclick="showProfile()">
+                    <img src="" alt="User" class="user-avatar" id="userAvatar">
+                    <span class="user-name" id="userName"></span>
+                </div>
+                <button class="btn-login" id="loginBtn" onclick="showLogin()">Login</button>
+                <button class="btn-logout" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="section" id="loginSection">
+            <div class="login-container">
+                <h2 class="login-title">🔐 Login / Register</h2>
+                <div class="login-form">
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="photo-upload">
+                            <div class="photo-preview" id="photoPreview">
+                                <span class="photo-placeholder">📷</span>
+                            </div>
+                            <input type="file" id="photoUpload" class="file-input" accept="image/*" onchange="previewPhoto(event)">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                                Upload Photo
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fullName">👤 Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required minlength="3">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="janAadhar">🆔 Jan Aadhar Number</label>
+                            <div class="jan-aadhar-input">
+                                <input 
+                                    type="text" 
+                                    id="janAadhar" 
+                                    name="janAadhar" 
+                                    placeholder="Enter Jan Aadhar number (e.g., 2022171234567890)"
+                                    maxlength="16"
+                                    required
+                                >
+                                <div class="jan-aadhar-format">16-digit unique family identification number</div>
+                                <div id="janAadharValidation" class="validation-message"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">🏠 Address</label>
+                            <textarea id="address" name="address" placeholder="Enter your complete address" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="loginSubmitBtn" disabled>
+                            Create Account & Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="section" id="profileSection">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <img src="" alt="Profile" class="profile-photo" id="profilePhoto">
+                    <div class="profile-info">
+                        <h2 id="profileName">User Name</h2>
+                        <div class="profile-detail">
+                            <span>🆔</span>
+                            <span>Jan Aadhar: <strong id="profileJanAadhar"></strong></span>
+                        </div>
+                        <div class="profile-detail">
+                            <span>🏠</span>
+                            <span id="profileAddress"></span>
+                        </div>
+                        <div class="profile-detail">
+                            <span>📅</span>
+                            <span>Member since: <strong id="profileJoinDate"></strong></span>
+                        </div>
+                        <button class="edit-profile-btn" onclick="showLogin()">Edit Profile</button>
+                    </div>
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="nav-tab active" onclick="showProfileTab('reviews')">My Reviews</button>
+                    <button class="nav-tab" onclick="showProfileTab('favorites')">Favorite Leaders</button>
+                    <button class="nav-tab" onclick="showProfileTab('settings')">Settings</button>
+                </div>
+
+                <div class="profile-sections">
+                    <div class="profile-card" id="reviewsTab">
+                        <div class="profile-card-title">
+                            <span>⭐</span>
+                            <span>My Reviews</span>
+                        </div>
+                        <div id="userReviews">
+                            <div class="no-reviews">No reviews submitted yet. Start rating political leaders!</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card" id="favoritesTab" style="display: none;">
+                        <div class="profile-card-title">
+                            <span>❤️</span>
+                            <span>Favorite Leaders</span>
+                        </div>
+                        <div class="no-reviews">Feature coming soon! You'll be able to mark Representatives as favorites.</div>
+                    </div>
+
+                    <div class="profile-card" id="settingsTab" style="display: none;">
+                        <div class="profile-card-title">
+                            <span>⚙️</span>
+                            <span>Account Settings</span>
+                        </div>
+                        <div style="line-height: 2;">
+                            <p><strong>🔒 Privacy:</strong> Your Jan Aadhar number is kept secure and used only for preventing duplicate reviews.</p>
+                            <p><strong>📧 Notifications:</strong> Get notified about Representative updates (Coming soon)</p>
+                            <p><strong>🗑️ Data:</strong> You can request account deletion anytime</p>
+                            <button class="edit-profile-btn" style="background: #e74c3c; margin-top: 20px;" onclick="deleteAccount()">
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Section (Main App) -->
+        <div class="section active" id="homeSection">
+            <div class="filter-section">
+                <h2 class="filter-title">🔍 Find Your Representatives Leaders</h2>
+                <div class="filter-container">
+                    <!-- Location Filters -->
+                    <div class="filter-group">
+                        <label for="stateSelect">📍 Select State *</label>
+                        <select id="stateSelect" onchange="onStateChange()">
+                            <option value="">Choose State</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                            <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Lakshadweep">Lakshadweep</option>
+                            <option value="Puducherry">Puducherry</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="citySelect">🏙️ Select City *</label>
+                        <select id="citySelect" onchange="onCityChange()" disabled>
+                            <option value="">Choose City</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="wardSelect">🏘️ Select Ward No. *</label>
+                        <select id="wardSelect" onchange="onWardChange()" disabled>
+                            <option value="">Choose Ward</option>
+                        </select>
+                    </div>
+
+                    <!-- Leader Category Filter - ALL 10 CATEGORIES RESTORED -->
+                    <div class="filter-group" style="grid-column: 1 / -1;">
+                        <label>👥 Select Representative Categories *</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mla" name="leaderCategory" value="MLA">
+                                <label for="mla">MLA (Member of Legislative Assembly)</label>
+                                <span class="leader-icon">🏛️</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mp" name="leaderCategory" value="MP">
+                                <label for="mp">MP (Member of Parliament)</label>
+                                <span class="leader-icon">🇮🇳</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="mayor" name="leaderCategory" value="Mayor">
+                                <label for="mayor">Mayor</label>
+                                <span class="leader-icon">🏢</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="corporator" name="leaderCategory" value="Corporator">
+                                <label for="corporator">Corporator</label>
+                                <span class="leader-icon">🏘️</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="sarpanch" name="leaderCategory" value="Sarpanch">
+                                <label for="sarpanch">Sarpanch</label>
+                                <span class="leader-icon">🌾</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="welfare" name="leaderCategory" value="Welfare Organization">
+                                <label for="welfare">Welfare Organization Leaders</label>
+                                <span class="leader-icon">🤝</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="district" name="leaderCategory" value="District Collector">
+                                <label for="district">District Collector</label>
+                                <span class="leader-icon">📋</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="municipal" name="leaderCategory" value="Municipal Commissioner">
+                                <label for="municipal">Municipal Commissioner</label>
+                                <span class="leader-icon">🏛️</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="party" name="leaderCategory" value="Party Leaders">
+                                <label for="party">Local Party Leaders</label>
+                                <span class="leader-icon">🎯</span>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="youth" name="leaderCategory" value="Youth Leaders">
+                                <label for="youth">Youth Organization Leaders</label>
+                                <span class="leader-icon">🌟</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-button">
+                        <button class="btn-search" onclick="searchLeaders()">🔍 Find Representative Leaders</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="no-selection">
+                    Please select your location (State, City, Ward) and leader categories to view Representative leaders in your area.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal-overlay">
+        <div class="review-modal">
+            <div class="modal-header">
+                <h2 id="modalLeaderName">Write Review for Leader</h2>
+                <p>Share your honest opinion and rate their performance</p>
+                <button class="close-modal" onclick="closeReviewModal()">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div id="alreadyReviewedMessage" class="already-reviewed" style="display: none;">
+                    ⚠️ Your family has already reviewed this leader. Only one review per family is allowed.
+                </div>
+
+                <form id="reviewForm" onsubmit="submitReview(event)">
+                    <div class="form-group">
+                        <label for="leaderRating">⭐ Rate this Leader</label>
+                        <div class="rating-input">
+                            <div class="star-rating" id="starRating">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <span class="rating-text" id="ratingText">Click to rate</span>
+                        </div>
+                        <input type="hidden" id="selectedRating" name="rating" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewOpinion">💭 Your Opinion & Review</label>
+                        <textarea 
+                            id="reviewOpinion" 
+                            name="opinion" 
+                            placeholder="Share your detailed opinion about this leader's performance, initiatives, and impact on the community."
+                            required
+                            minlength="50"
+                        ></textarea>
+                        <div id="opinionValidation" class="validation-message"></div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeReviewModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                            Submit Review
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let currentLeaderName = '';
+        let selectedRating = 0;
+
+        // Data structures
+        const locationData = {
+            "Rajasthan": {
+                cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar", "Bharatpur", "Sikar", "Pali", "Sri Ganganagar", "Kishangarh", "Baran", "Dhaulpur", "Tonk", "Beawar", "Hanumangarh"],
+                wards: {
+                    "Jaipur": Array.from({length: 200}, (_, i) => `Ward ${i + 1}`)
+                }
+            }
+        };
+
+        // EXPANDED LEADERS DATA FOR JAIPUR CITY
+        const leadersData = {
+            "MLA": [
+                {
+                    name: "Ashok Gehlot",
+                    position: "MLA - Sardarpura Constituency",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjNEE5MEU2Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QUc8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.2,
+                    reviewCount: 1247,
+                    properties: {
+                        "Movable Assets": "₹2.1 Crores",
+                        "Immovable Assets": "₹8.7 Crores",
+                        "Total Assets": "₹10.8 Crores",
+                        "Liabilities": "₹1.2 Crores"
+                    },
+                    firCases: {
+                        count: 2,
+                        serious: false,
+                        details: "2 pending cases related to defamation"
+                    },
+                    electionCommissionUrl: "https://myneta.info/rajasthan2018/candidate.php?candidate_id=1234"
+                },
+                {
+                    name: "Pratap Singh Khachariyawas",
+                    position: "MLA - Jaipur Cantonment",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMkU4NEI0Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UEs8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.8,
+                    reviewCount: 892,
+                    properties: {
+                        "Movable Assets": "₹3.2 Crores",
+                        "Immovable Assets": "₹12.8 Crores",
+                        "Total Assets": "₹16 Crores",
+                        "Liabilities": "₹2.1 Crores"
+                    },
+                    firCases: {
+                        count: 1,
+                        serious: false,
+                        details: "1 case related to electoral violations"
+                    },
+                    electionCommissionUrl: "https://myneta.info/rajasthan2018/candidate.php?candidate_id=5678"
+                },
+                {
+                    name: "Jyoti Khandelwal",
+                    position: "MLA - Adarsh Nagar, Jaipur",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRkY2MzQ3Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Sks8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.0,
+                    reviewCount: 1156,
+                    properties: {
+                        "Movable Assets": "₹1.8 Crores",
+                        "Immovable Assets": "₹6.2 Crores",
+                        "Total Assets": "₹8 Crores",
+                        "Liabilities": "₹1.5 Crores"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/rajasthan2018/candidate.php?candidate_id=9012"
+                }
+            ],
+            "MP": [
+                {
+                    name: "Ramcharan Bohra",
+                    position: "MP - Jaipur (Lok Sabha)",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMzQ5OERCIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UkI8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.9,
+                    reviewCount: 2134,
+                    properties: {
+                        "Movable Assets": "₹4.5 Crores",
+                        "Immovable Assets": "₹18.3 Crores",
+                        "Total Assets": "₹22.8 Crores",
+                        "Liabilities": "₹3.2 Crores"
+                    },
+                    firCases: {
+                        count: 2,
+                        serious: false,
+                        details: "2 cases related to defamation and electoral violations"
+                    },
+                    electionCommissionUrl: "https://myneta.info/loksabha2019/candidate.php?candidate_id=9101"
+                },
+                {
+                    name: "Kirori Lal Meena",
+                    position: "MP - Dausa (includes parts of Jaipur)",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMjdBRTYwIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+S008L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.7,
+                    reviewCount: 1634,
+                    properties: {
+                        "Movable Assets": "₹3.8 Crores",
+                        "Immovable Assets": "₹12.4 Crores",
+                        "Total Assets": "₹16.2 Crores",
+                        "Liabilities": "₹2.1 Crores"
+                    },
+                    firCases: {
+                        count: 1,
+                        serious: false,
+                        details: "1 case related to election code violation"
+                    },
+                    electionCommissionUrl: "https://myneta.info/loksabha2019/candidate.php?candidate_id=9102"
+                }
+            ],
+            "Mayor": [
+                {
+                    name: "Dr. Munesh Gurjar",
+                    position: "Mayor - Jaipur Municipal Corporation",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMjdBRTYwIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TUc8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.5,
+                    reviewCount: 1823,
+                    properties: {
+                        "Movable Assets": "₹1.8 Crores",
+                        "Immovable Assets": "₹4.2 Crores",
+                        "Total Assets": "₹6 Crores",
+                        "Liabilities": "₹80 Lakhs"
+                    },
+                    firCases: {
+                        count: 3,
+                        serious: true,
+                        details: "3 cases including corruption allegations"
+                    },
+                    electionCommissionUrl: "https://myneta.info/jaipur2019/candidate.php?candidate_id=1122"
+                }
+            ],
+            "Corporator": [
+                {
+                    name: "Rekha Sharma",
+                    position: "Corporator - Ward 85, Malviya Nagar",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjOEM1NkM4Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UlM8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.1,
+                    reviewCount: 567,
+                    properties: {
+                        "Movable Assets": "₹45 Lakhs",
+                        "Immovable Assets": "₹2.1 Crores",
+                        "Total Assets": "₹2.55 Crores",
+                        "Liabilities": "₹35 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/jaipur2020/candidate.php?candidate_id=2001"
+                },
+                {
+                    name: "Suresh Agarwal",
+                    position: "Corporator - Ward 42, C-Scheme",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjM5QzEyIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0E8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.6,
+                    reviewCount: 423,
+                    properties: {
+                        "Movable Assets": "₹1.2 Crores",
+                        "Immovable Assets": "₹3.8 Crores",
+                        "Total Assets": "₹5 Crores",
+                        "Liabilities": "₹75 Lakhs"
+                    },
+                    firCases: {
+                        count: 1,
+                        serious: false,
+                        details: "1 case related to property dispute"
+                    },
+                    electionCommissionUrl: "https://myneta.info/jaipur2020/candidate.php?candidate_id=2002"
+                },
+                {
+                    name: "Kavita Devi",
+                    position: "Corporator - Ward 156, Shastri Nagar",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRTc0QzNDIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+S0Q8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.9,
+                    reviewCount: 634,
+                    properties: {
+                        "Movable Assets": "₹32 Lakhs",
+                        "Immovable Assets": "₹1.8 Crores",
+                        "Total Assets": "₹2.12 Crores",
+                        "Liabilities": "₹28 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/jaipur2020/candidate.php?candidate_id=2003"
+                }
+            ],
+            "Sarpanch": [
+                {
+                    name: "Ram Singh Meena",
+                    position: "Sarpanch - Kukas Village, Jaipur District",
+                    party: "Independent",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMTZBMDg1Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UlM8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.3,
+                    reviewCount: 234,
+                    properties: {
+                        "Movable Assets": "₹18 Lakhs",
+                        "Immovable Assets": "₹1.2 Crores",
+                        "Total Assets": "₹1.38 Crores",
+                        "Liabilities": "₹15 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/rajasthan_panchayat2020/candidate.php?candidate_id=3001"
+                },
+                {
+                    name: "Sunita Kumari",
+                    position: "Sarpanch - Sanganer Village, Jaipur",
+                    party: "Independent",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjNkY0MkMxIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0s8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.0,
+                    reviewCount: 187,
+                    properties: {
+                        "Movable Assets": "₹12 Lakhs",
+                        "Immovable Assets": "₹85 Lakhs",
+                        "Total Assets": "₹97 Lakhs",
+                        "Liabilities": "₹8 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/rajasthan_panchayat2020/candidate.php?candidate_id=3002"
+                }
+            ],
+            "Welfare Organization": [
+                {
+                    name: "Dr. Anita Verma",
+                    position: "President - Jaipur Women Welfare Society",
+                    party: "Social Organization",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRDgxQjYwIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QVY8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.4,
+                    reviewCount: 445,
+                    properties: {
+                        "Movable Assets": "₹25 Lakhs",
+                        "Immovable Assets": "₹1.5 Crores",
+                        "Total Assets": "₹1.75 Crores",
+                        "Liabilities": "₹12 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/ngo2020/candidate.php?candidate_id=4001"
+                },
+                {
+                    name: "Rajesh Gupta",
+                    position: "Chairman - Jaipur Education Trust",
+                    party: "Educational Society",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMjBDOTk3Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Ukc8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.8,
+                    reviewCount: 312,
+                    properties: {
+                        "Movable Assets": "₹45 Lakhs",
+                        "Immovable Assets": "₹2.8 Crores",
+                        "Total Assets": "₹3.25 Crores",
+                        "Liabilities": "₹22 Lakhs"
+                    },
+                    firCases: {
+                        count: 1,
+                        serious: false,
+                        details: "1 case related to property documentation"
+                    },
+                    electionCommissionUrl: "https://myneta.info/ngo2020/candidate.php?candidate_id=4002"
+                }
+            ],
+            "District Collector": [
+                {
+                    name: "IAS Ravi Kumar Surpur",
+                    position: "District Collector - Jaipur District",
+                    party: "Indian Administrative Service",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMUExQTFBIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Uks8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.7,
+                    reviewCount: 1567,
+                    properties: {
+                        "Movable Assets": "₹68 Lakhs",
+                        "Immovable Assets": "₹2.4 Crores",
+                        "Total Assets": "₹3.08 Crores",
+                        "Liabilities": "₹18 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/ias2022/candidate.php?candidate_id=5001"
+                }
+            ],
+            "Municipal Commissioner": [
+                {
+                    name: "IAS Anandhi",
+                    position: "Municipal Commissioner - Jaipur Municipal Corporation",
+                    party: "Indian Administrative Service",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjNzQ0M0FBIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QU48L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.4,
+                    reviewCount: 2134,
+                    properties: {
+                        "Movable Assets": "₹55 Lakhs",
+                        "Immovable Assets": "₹1.9 Crores",
+                        "Total Assets": "₹2.45 Crores",
+                        "Liabilities": "₹14 Lakhs"
+                    },
+                    firCases: {
+                        count: 2,
+                        serious: true,
+                        details: "2 cases related to administrative decisions and RTI violations"
+                    },
+                    electionCommissionUrl: "https://myneta.info/ias2022/candidate.php?candidate_id=6001"
+                }
+            ],
+            "Party Leaders": [
+                {
+                    name: "Mahesh Joshi",
+                    position: "Congress City President - Jaipur",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMTk3NzNFIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TUo8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.6,
+                    reviewCount: 876,
+                    properties: {
+                        "Movable Assets": "₹38 Lakhs",
+                        "Immovable Assets": "₹2.2 Crores",
+                        "Total Assets": "₹2.58 Crores",
+                        "Liabilities": "₹25 Lakhs"
+                    },
+                    firCases: {
+                        count: 1,
+                        serious: false,
+                        details: "1 case related to political protest"
+                    },
+                    electionCommissionUrl: "https://myneta.info/party2020/candidate.php?candidate_id=7001"
+                },
+                {
+                    name: "Satish Poonia",
+                    position: "BJP District President - Jaipur",
+                    party: "Bharatiya Janata Party",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRkY1NzIyIi8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U1A8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.5,
+                    reviewCount: 723,
+                    properties: {
+                        "Movable Assets": "₹42 Lakhs",
+                        "Immovable Assets": "₹1.8 Crores",
+                        "Total Assets": "₹2.22 Crores",
+                        "Liabilities": "₹18 Lakhs"
+                    },
+                    firCases: {
+                        count: 2,
+                        serious: false,
+                        details: "2 cases related to political demonstrations"
+                    },
+                    electionCommissionUrl: "https://myneta.info/party2020/candidate.php?candidate_id=7002"
+                }
+            ],
+            "Youth Leaders": [
+                {
+                    name: "Arjun Meghwal",
+                    position: "President - Jaipur Youth Congress",
+                    party: "Indian National Congress",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjM0Y1MUI1Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QU08L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 4.2,
+                    reviewCount: 445,
+                    properties: {
+                        "Movable Assets": "₹22 Lakhs",
+                        "Immovable Assets": "₹95 Lakhs",
+                        "Total Assets": "₹1.17 Crores",
+                        "Liabilities": "₹8 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/youth2021/candidate.php?candidate_id=8001"
+                },
+                {
+                    name: "Priya Sharma",
+                    position: "General Secretary - Jaipur BJYM",
+                    party: "Bharatiya Janata Yuva Morcha",
+                    photo: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRUMzMzQ4Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UVM8L3RleHQ+Cjwvc3ZnPg==",
+                    rating: 3.9,
+                    reviewCount: 356,
+                    properties: {
+                        "Movable Assets": "₹18 Lakhs",
+                        "Immovable Assets": "₹75 Lakhs",
+                        "Total Assets": "₹93 Lakhs",
+                        "Liabilities": "₹5 Lakhs"
+                    },
+                    firCases: {
+                        count: 0,
+                        serious: false,
+                        details: "No pending criminal cases"
+                    },
+                    electionCommissionUrl: "https://myneta.info/youth2021/candidate.php?candidate_id=8002"
+                }
+            ]
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserSession();
+            initializeEventListeners();
+        });
+
+        function checkUserSession() {
+            const userData = localStorage.getItem('politicalReviewUser');
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                showUserLoggedIn();
+            }
+        }
+
+        function showUserLoggedIn() {
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'block';
+            document.getElementById('userInfo').classList.add('active');
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').src = currentUser.photo || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNTAiIGZpbGw9IiMzNDk4ZGIiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyMzwvdGV4dD48L3N2Zz4=';
+        }
+
+        function showLogin() {
+            hideAllSections();
+            document.getElementById('loginSection').classList.add('active');
+
+            if (currentUser) {
+                // Pre-fill form with existing user data
+                document.getElementById('fullName').value = currentUser.name;
+                document.getElementById('janAadhar').value = currentUser.janAadhar;
+                document.getElementById('address').value = currentUser.address;
+                if (currentUser.photo) {
+                    document.getElementById('photoPreview').innerHTML = `<img src="${currentUser.photo}" alt="Preview">`;
+                }
+                document.getElementById('loginSubmitBtn').textContent = 'Update Profile';
+            }
+        }
+
+        function showProfile() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+
+            hideAllSections();
+            document.getElementById('profileSection').classList.add('active');
+            updateProfileDisplay();
+        }
+
+        function showHome() {
+            hideAllSections();
+            document.getElementById('homeSection').classList.add('active');
+        }
+
+        function hideAllSections() {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const userData = {
+                name: formData.get('fullName'),
+                janAadhar: formData.get('janAadhar'),
+                address: formData.get('address'),
+                photo: document.getElementById('photoPreview').querySelector('img')?.src || null,
+                joinDate: currentUser?.joinDate || new Date().toLocaleDateString(),
+                reviews: currentUser?.reviews || []
+            };
+
+            // Save to localStorage
+            localStorage.setItem('politicalReviewUser', JSON.stringify(userData));
+            currentUser = userData;
+
+            showUserLoggedIn();
+            showHome();
+
+            alert('Profile saved successfully!');
+        }
+
+        function logout() {
+            localStorage.removeItem('politicalReviewUser');
+            currentUser = null;
+            document.getElementById('loginBtn').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('userInfo').classList.remove('active');
+            showHome();
+        }
+
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                localStorage.removeItem('politicalReviewUser');
+                localStorage.removeItem('familyReviews');
+                alert('Account deleted successfully.');
+                logout();
+            }
+        }
+
+        function updateProfileDisplay() {
+            if (!currentUser) return;
+
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileJanAadhar').textContent = currentUser.janAadhar;
+            document.getElementById('profileAddress').textContent = currentUser.address;
+            document.getElementById('profileJoinDate').textContent = currentUser.joinDate;
+            document.getElementById('profilePhoto').src = currentUser.photo || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNTAiIGZpbGw9IiMzNDk4ZGIiLz48dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyMzwvdGV4dD48L3N2Zz4=';
+
+            displayUserReviews();
+        }
+
+        function displayUserReviews() {
+            const reviewsContainer = document.getElementById('userReviews');
+            if (!currentUser.reviews || currentUser.reviews.length === 0) {
+                reviewsContainer.innerHTML = '<div class="no-reviews">No reviews submitted yet. Start rating political leaders!</div>';
+                return;
+            }
+
+            const reviewsHTML = currentUser.reviews.map(review => `
+                <div class="review-item">
+                    <div class="review-leader">${review.leaderName}</div>
+                    <div class="review-rating">${'⭐'.repeat(review.rating)} (${review.rating}/5)</div>
+                    <div class="review-text">${review.opinion}</div>
+                    <div class="review-date">Reviewed on ${review.date}</div>
+                </div>
+            `).join('');
+
+            reviewsContainer.innerHTML = reviewsHTML;
+        }
+
+        function showProfileTab(tabName) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.profile-card').forEach(card => card.style.display = 'none');
+
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').style.display = 'block';
+        }
+
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('photoPreview').innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                    updateLoginButton();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function validateJanAadhar(number) {
+            return /^[0-9]{16}$/.test(number);
+        }
+
+        function initializeEventListeners() {
+            // Jan Aadhar validation
+            document.getElementById('janAadhar').addEventListener('input', function() {
+                const value = this.value.replace(/[^0-9]/g, '').substring(0, 16);
+                this.value = value;
+
+                const validation = document.getElementById('janAadharValidation');
+                if (value.length === 0) {
+                    validation.textContent = '';
+                } else if (value.length < 16) {
+                    validation.textContent = 'Jan Aadhar number should be 16 digits';
+                    validation.className = 'validation-message';
+                } else if (validateJanAadhar(value)) {
+                    validation.textContent = '✓ Valid Jan Aadhar number';
+                    validation.className = 'validation-message valid';
+                } else {
+                    validation.textContent = 'Invalid Jan Aadhar format';
+                    validation.className = 'validation-message';
+                }
+
+                updateLoginButton();
+            });
+
+            // Form validation - REMOVED minlength requirement from address
+            ['fullName', 'address'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateLoginButton);
+            });
+
+            // Star rating
+            initializeStarRating();
+
+            // Review form validation
+            document.getElementById('reviewOpinion').addEventListener('input', function() {
+                const validation = document.getElementById('opinionValidation');
+                const length = this.value.trim().length;
+
+                if (length === 0) {
+                    validation.textContent = '';
+                } else if (length < 50) {
+                    validation.textContent = `Need ${50 - length} more characters`;
+                    validation.className = 'validation-message';
+                } else {
+                    validation.textContent = `✓ Great! ${length} characters`;
+                    validation.className = 'validation-message valid';
+                }
+
+                updateSubmitButton();
+            });
+        }
+
+        function updateLoginButton() {
+            const name = document.getElementById('fullName').value.trim();
+            const janAadhar = document.getElementById('janAadhar').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            // REMOVED minlength requirement from address - only check if not empty
+            const isValid = name.length >= 3 && 
+                           validateJanAadhar(janAadhar) && 
+                           address.length > 0;
+
+            document.getElementById('loginSubmitBtn').disabled = !isValid;
+        }
+
+        function initializeStarRating() {
+            const stars = document.querySelectorAll('.star');
+
+            stars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.dataset.rating);
+                    document.getElementById('selectedRating').value = selectedRating;
+
+                    stars.forEach((s, i) => {
+                        if (i < selectedRating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+
+                    const ratingTexts = ['', 'Very Poor', 'Poor', 'Average', 'Good', 'Excellent'];
+                    document.getElementById('ratingText').textContent = `${selectedRating}/5 - ${ratingTexts[selectedRating]}`;
+
+                    updateSubmitButton();
+                });
+            });
+        }
+
+        function updateSubmitButton() {
+            const opinion = document.getElementById('reviewOpinion').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+
+            const isValid = selectedRating > 0 && opinion.length >= 50;
+            submitBtn.disabled = !isValid;
+        }
+
+        // Location functions
+        function onStateChange() {
+            const stateSelect = document.getElementById('stateSelect');
+            const citySelect = document.getElementById('citySelect');
+            const wardSelect = document.getElementById('wardSelect');
+            const selectedState = stateSelect.value;
+
+            citySelect.innerHTML = '<option value="">Choose City</option>';
+            wardSelect.innerHTML = '<option value="">Choose Ward</option>';
+            wardSelect.disabled = true;
+
+            if (selectedState && locationData[selectedState]) {
+                citySelect.disabled = false;
+                locationData[selectedState].cities.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+            } else {
+                citySelect.disabled = true;
+            }
+        }
+
+        function onCityChange() {
+            const stateSelect = document.getElementById('stateSelect');
+            const citySelect = document.getElementById('citySelect');
+            const wardSelect = document.getElementById('wardSelect');
+            const selectedState = stateSelect.value;
+            const selectedCity = citySelect.value;
+
+            wardSelect.innerHTML = '<option value="">Choose Ward</option>';
+
+            if (selectedState && selectedCity && locationData[selectedState].wards && locationData[selectedState].wards[selectedCity]) {
+                wardSelect.disabled = false;
+                locationData[selectedState].wards[selectedCity].forEach(ward => {
+                    const option = document.createElement('option');
+                    option.value = ward;
+                    option.textContent = ward;
+                    wardSelect.appendChild(option);
+                });
+            } else {
+                wardSelect.disabled = true;
+            }
+        }
+
+        function onWardChange() {
+            console.log('Ward selected');
+        }
+
+        function getSelectedCategories() {
+            const checkboxes = document.querySelectorAll('input[name="leaderCategory"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let stars = '';
+
+            for (let i = 0; i < fullStars; i++) {
+                stars += '★';
+            }
+            if (hasHalfStar) {
+                stars += '☆';
+            }
+            for (let i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++) {
+                stars += '☆';
+            }
+
+            return stars;
+        }
+
+        function hasUserReviewedLeader(leaderName) {
+            if (!currentUser) return false;
+
+            const familyReviews = JSON.parse(localStorage.getItem('familyReviews') || '{}');
+            const janAadhar = currentUser.janAadhar;
+
+            return familyReviews[janAadhar] && familyReviews[janAadhar].includes(leaderName);
+        }
+
+        function createLeaderCard(leader) {
+            const firClass = leader.firCases.serious ? 'case-serious' : '';
+            const hasReviewed = hasUserReviewedLeader(leader.name);
+            const reviewButtonText = hasReviewed ? '✅ Already Reviewed' : '⭐ Write Review';
+            const reviewButtonDisabled = hasReviewed ? 'disabled' : '';
+
+            return `
+                <div class="leader-card">
+                    <div class="leader-header">
+                        <img src="${leader.photo}" alt="${leader.name}" class="leader-photo">
+                        <div class="leader-basic-info">
+                            <div class="leader-name">${leader.name}</div>
+                            <div class="leader-position">${leader.position}</div>
+                            <div class="leader-party">Party: ${leader.party}</div>
+                            <div class="overall-rating">
+                                <span class="rating-stars">${generateStars(leader.rating)}</span>
+                                <span class="rating-score">${leader.rating}/5</span>
+                                <span class="rating-count">(${leader.reviewCount} reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="leader-details">
+                        <div class="detail-section">
+                            <div class="detail-title">💰 Asset Details</div>
+                            <div class="property-list">
+                                ${Object.entries(leader.properties).map(([key, value]) => 
+                                    `<div class="property-item">
+                                        <span>${key}:</span>
+                                        <strong>${value}</strong>
+                                    </div>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        <div class="detail-section">
+                            <div class="detail-title">⚖️ Criminal Cases</div>
+                            <div class="fir-cases ${firClass}">
+                                <div class="fir-count">Total Cases: ${leader.firCases.count}</div>
+                                <div style="font-size: 0.9rem; margin-top: 5px;">
+                                    ${leader.firCases.details}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <a href="${leader.electionCommissionUrl}" target="_blank" class="btn-reference">
+                                🔗 Election Commission Reference
+                            </a>
+                            <button class="btn-review" onclick="openReview('${leader.name}')" ${reviewButtonDisabled}>
+                                ${reviewButtonText}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function searchLeaders() {
+            const state = document.getElementById('stateSelect').value;
+            const city = document.getElementById('citySelect').value;
+            const ward = document.getElementById('wardSelect').value;
+            const selectedCategories = getSelectedCategories();
+
+            // FIXED: Now requires all location fields to be selected
+            if (!state) {
+                alert('Please select a state first!');
+                return;
+            }
+
+            if (!city) {
+                alert('Please select a city!');
+                return;
+            }
+
+            if (!ward) {
+                alert('Please select a ward number!');
+                return;
+            }
+
+            if (selectedCategories.length === 0) {
+                alert('Please select at least one leader category!');
+                return;
+            }
+
+            // Only show leaders if all fields are selected
+            let allLeaders = [];
+            selectedCategories.forEach(category => {
+                if (leadersData[category]) {
+                    allLeaders = allLeaders.concat(leadersData[category]);
+                }
+            });
+
+            const contentSection = document.querySelector('#homeSection .content-section');
+
+            if (allLeaders.length > 0) {
+                contentSection.innerHTML = `
+                    <div class="filter-summary">
+                        <h3>✅ Found ${allLeaders.length} Political Leaders</h3>
+                        <p><strong>📍 Location:</strong> ${state}, ${city}, ${ward}</p>
+                        <p><strong>👥 Categories:</strong> ${selectedCategories.join(', ')}</p>
+                    </div>
+                    <div class="leaders-grid">
+                        ${allLeaders.map(leader => createLeaderCard(leader)).join('')}
+                    </div>
+                `;
+            } else {
+                contentSection.innerHTML = `
+                    <div class="filter-summary">
+                        <h3>🔍 No Leaders Found</h3>
+                        <p><strong>📍 Location:</strong> ${state}, ${city}, ${ward}</p>
+                        <p><strong>👥 Categories:</strong> ${selectedCategories.join(', ')}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function openReview(leaderName) {
+            if (!currentUser) {
+                alert('Please login first to write a review!');
+                showLogin();
+                return;
+            }
+
+            if (hasUserReviewedLeader(leaderName)) {
+                return; // Button should be disabled, but double check
+            }
+
+            currentLeaderName = leaderName;
+            document.getElementById('modalLeaderName').textContent = `Write Review for ${leaderName}`;
+            document.getElementById('reviewModal').classList.add('active');
+            resetReviewForm();
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.remove('active');
+            resetReviewForm();
+        }
+
+        function resetReviewForm() {
+            document.getElementById('reviewForm').reset();
+            selectedRating = 0;
+            document.getElementById('selectedRating').value = '';
+            document.querySelectorAll('.star').forEach(star => star.classList.remove('active'));
+            document.getElementById('ratingText').textContent = 'Click to rate';
+            document.getElementById('opinionValidation').textContent = '';
+            document.getElementById('alreadyReviewedMessage').style.display = 'none';
+            updateSubmitButton();
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+
+            if (!currentUser) {
+                alert('Please login first!');
+                return;
+            }
+
+            const opinion = document.getElementById('reviewOpinion').value.trim();
+
+            if (selectedRating === 0) {
+                alert('Please select a rating');
+                return;
+            }
+
+            if (opinion.length < 50) {
+                alert('Please write at least 50 characters in your opinion');
+                return;
+            }
+
+            // Add review to user's profile
+            const review = {
+                leaderName: currentLeaderName,
+                rating: selectedRating,
+                opinion: opinion,
+                date: new Date().toLocaleDateString()
+            };
+
+            if (!currentUser.reviews) {
+                currentUser.reviews = [];
+            }
+            currentUser.reviews.push(review);
+
+            // Mark this leader as reviewed by this family
+            const familyReviews = JSON.parse(localStorage.getItem('familyReviews') || '{}');
+            if (!familyReviews[currentUser.janAadhar]) {
+                familyReviews[currentUser.janAadhar] = [];
+            }
+            familyReviews[currentUser.janAadhar].push(currentLeaderName);
+
+            // Save to localStorage
+            localStorage.setItem('politicalReviewUser', JSON.stringify(currentUser));
+            localStorage.setItem('familyReviews', JSON.stringify(familyReviews));
+
+            alert(`Thank you! Your review for ${currentLeaderName} has been submitted successfully.`);
+            closeReviewModal();
+
+            // Refresh the leaders display to show updated button state
+            searchLeaders();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('reviewModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeReviewModal();
+            }
+        });
+    </script>
+</body>
+</html>
