@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -959,6 +959,15 @@
                 flex-direction: column;
             }
         }
+        /* ===== AI ANALYSIS SECTION ===== */
+.ai-analysis {
+    background: #eef5ff;
+    border-left: 4px solid #3498db;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
     </style>
 </head>
 <body>
@@ -2085,6 +2094,13 @@
                             </button>
                         </div>
                     </div>
+                        <div class="detail-section ai-analysis">
+        <div class="detail-title">🤖 AI Public Opinion Analysis</div>
+        <div class="ai-text">
+            Not enough public reviews to generate AI insights.
+        </div>
+    </div>
+
                 </div>
             `;
         }
@@ -2227,6 +2243,12 @@
 
             alert(`Thank you! Your review for ${currentLeaderName} has been submitted successfully.`);
             closeReviewModal();
+            // Save review for AI analysis
+if (!aiReviews[currentLeaderName]) {
+    aiReviews[currentLeaderName] = [];
+}
+aiReviews[currentLeaderName].push(opinion);
+
 
             // Refresh the leaders display to show updated button state
             searchLeaders();
@@ -2238,6 +2260,17 @@
                 closeReviewModal();
             }
         });
+        // ===== AI REVIEW ANALYSIS =====
+const aiReviews = {};
+
+function updateAISummary(leaderName, rating) {
+    const reviews = aiReviews[leaderName] || [];
+    if (reviews.length === 0) {
+        return "Not enough public reviews to generate AI insights.";
+    }
+    return `Citizens rate this leader ${rating}/5 on average based on public feedback.`;
+}
+
     </script>
 </body>
 </html>
